@@ -116,10 +116,19 @@
       font-size: 13px; color: var(--faint); margin-top: 8px;
     }
     figure img {
-      width: 100%; object-fit: cover; background: #f4f4f4;
+      width: 100%; object-fit: contain; background: #f4f4f4;
     }
     .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 8px 0 28px; }
     .phones img { width: 100%; object-fit: contain; background: #f6f6f6; max-height: 420px; margin: 0 auto; }
+    .phone-pair {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+      max-width: 560px; margin: 8px auto 28px;
+    }
+    .phone-pair img { width: 100%; object-fit: contain; background: #f6f6f6; }
+    .banner-stack { display: grid; gap: 10px; margin: 8px 0 18px; }
+    .banner-stack img { width: 100%; height: auto; object-fit: contain; background: transparent; }
+    .land { margin: 8px 0 28px; }
+    .land img { width: 100%; height: auto; object-fit: contain; background: #f4f4f4; }
     .split {
       display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: start;
       width: min(1080px, calc(100% - 48px)); margin: 0 auto; padding: 36px 0 8px;
@@ -134,7 +143,7 @@
     }
 
     @media (max-width: 800px) {
-      .pair, .pair.three, .phones, .split { grid-template-columns: 1fr; }
+      .pair, .pair.three, .phones, .phone-pair, .split { grid-template-columns: 1fr; }
       .hero { min-height: 62vh; }
       .wrap, .wide, .split, footer { width: calc(100% - 32px); }
     }
@@ -281,7 +290,7 @@
 
     <div class="wide">
       <p class="kicker">StoryTellAR</p>
-      <div class="phones">
+      <div class="phone-pair">
         <figure>
           <img src="assets/story-chat.jpg" alt="StoryTellAR conversation UI" />
           <figcaption>Front-end logic in a closed system</figcaption>
@@ -289,10 +298,6 @@
         <figure>
           <img src="assets/story-menu.jpg" alt="StoryTellAR settings" />
           <figcaption>Choosing the right option for each requirement</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/story-calendar.jpg" alt="Content calendar" />
-          <figcaption>A live education product, not a classroom exercise</figcaption>
         </figure>
       </div>
     </div>
@@ -302,16 +307,11 @@
     </div>
 
     <div class="wide">
-      <div class="pair">
-        <figure>
-          <img src="assets/plan-hands.jpg" alt="Storyboard and plan" />
-          <figcaption>Storyboards and diagrams that a supervisor could follow</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/story-list.jpg" alt="Organised object list" />
-          <figcaption>Hashtag tracking — care about each step</figcaption>
-        </figure>
-      </div>
+      <p class="kicker">Vision · Prioritisation · Documentation</p>
+      <figure class="land">
+        <img src="assets/plan-hands.jpg" alt="Storyboard and plan" />
+        <figcaption>Storyboards and diagrams that a supervisor could follow</figcaption>
+      </figure>
     </div>
     <div class="wrap">
       <h3 class="skill">2. Communication, prioritisation, organisation</h3>
@@ -320,20 +320,15 @@
 
     <div class="wide">
       <p class="kicker">Peak week · Multiplayer AR board game</p>
-      <div class="pair three">
-        <figure>
-          <img src="assets/peak-stem.jpg" alt="STEM camp project row" />
-          <figcaption>Several similar client projects, due at once</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/peak-ns.jpg" alt="National Security Treasure Hunt" />
-          <figcaption>Clear milestones under pressure</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/ar-map.jpg" alt="AR board game map" />
-          <figcaption>The multiplayer AR board game</figcaption>
-        </figure>
+      <div class="banner-stack">
+        <img src="assets/peak-stem.jpg" alt="STEM camp project row" />
+        <img src="assets/peak-ns.jpg" alt="National Security Treasure Hunt" />
+        <img src="assets/peak-air.jpg" alt="AIR Treasure Hunt" />
       </div>
+      <figure class="land">
+        <img src="assets/ar-map.jpg" alt="AR board game map" />
+        <figcaption>Several similar client projects in one week, then the multiplayer AR board game</figcaption>
+      </figure>
     </div>
     <div class="wrap">
       <h3 class="skill">3. Working under pressure, independence, accountability</h3>
