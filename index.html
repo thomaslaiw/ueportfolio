@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UePortfolio — Lai Tsz Yeung</title>
+  <meta name="description" content="GEJ4036 University ePortfolio of Lai Tsz Yeung (Thomas Lai) — aspiring Technical Lead." />
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #4a4a4a;
+      --faint: #7a7a7a;
+      --line: #e6e6e6;
+      --paper: #fff;
+      --accent: #2f5d50;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font: 16px/1.7 "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    .skip {
+      position: absolute; left: -999px; top: 0;
+    }
+    .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 50; }
+
+    /* nav */
+    .menu-btn {
+      position: fixed; top: 18px; right: 18px; z-index: 40;
+      width: 42px; height: 42px; border: 0; background: rgba(0,0,0,.55);
+      color: #fff; cursor: pointer; display: grid; place-items: center;
+    }
+    .menu-btn span, .menu-btn span:before, .menu-btn span:after {
+      display: block; width: 18px; height: 2px; background: #fff; position: relative;
+    }
+    .menu-btn span:before, .menu-btn span:after {
+      content: ""; position: absolute; left: 0;
+    }
+    .menu-btn span:before { top: -6px; }
+    .menu-btn span:after { top: 6px; }
+    .drawer {
+      position: fixed; inset: 0 auto 0 auto; right: 0; width: min(320px, 86vw);
+      background: #111; color: #f3f3f3; transform: translateX(100%);
+      transition: transform .25s ease; z-index: 39; padding: 72px 28px 28px;
+    }
+    .drawer.open { transform: none; }
+    .drawer a {
+      display: block; padding: 10px 0; text-decoration: none; color: #f3f3f3;
+      border-bottom: 1px solid #2a2a2a; font-size: 14px; letter-spacing: .04em;
+    }
+    .backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 38;
+    }
+    .backdrop.show { display: block; }
+
+    /* heroes */
+    .hero {
+      position: relative; min-height: 72vh;
+      background: #111 center/cover no-repeat;
+      color: #fff; display: flex; align-items: flex-end;
+    }
+    .hero.tall { min-height: 86vh; }
+    .hero:after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.15) 20%, rgba(0,0,0,.45) 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      padding: 0 8vw 8vh; max-width: 920px;
+    }
+    .rule {
+      width: 56px; height: 4px; background: #fff; margin-bottom: 16px;
+    }
+    .hero h1, .hero h2 {
+      font-weight: 600; letter-spacing: .01em; line-height: 1.15;
+      text-shadow: 0 1px 12px rgba(0,0,0,.35);
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+    .hero h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); }
+    .hero .meta {
+      margin-top: 14px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+      opacity: .9;
+    }
+
+    /* content */
+    .wrap { width: min(920px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 8px; }
+    .wide { width: min(1080px, calc(100% - 48px)); margin: 0 auto; padding: 36px 0 8px; }
+    p { color: var(--muted); margin-bottom: 1.15em; }
+    strong { color: var(--ink); font-weight: 600; }
+    .lede { font-size: 1.05rem; color: var(--ink); }
+    .kicker {
+      font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--faint); margin-bottom: 10px;
+    }
+    h3.skill {
+      font-size: 1.05rem; font-weight: 650; color: var(--ink);
+      margin: 28px 0 10px;
+    }
+    .gilo {
+      width: 100%; border-collapse: collapse; margin: 22px 0 28px; font-size: 14px;
+    }
+    .gilo th { text-align: left; background: #e7f0ea; padding: 10px 12px; }
+    .gilo td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+    .gilo td:first-child { width: 2.2em; color: var(--faint); }
+    .note { font-size: 13px; color: var(--faint); }
+
+    .pair {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 8px 0 28px;
+    }
+    .pair.three { grid-template-columns: 1fr 1fr 1fr; }
+    figure figcaption {
+      font-size: 13px; color: var(--faint); margin-top: 8px;
+    }
+    figure img {
+      width: 100%; object-fit: cover; background: #f4f4f4;
+    }
+    .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 8px 0 28px; }
+    .phones img { width: 100%; object-fit: contain; background: #f6f6f6; max-height: 420px; margin: 0 auto; }
+    .split {
+      display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: start;
+      width: min(1080px, calc(100% - 48px)); margin: 0 auto; padding: 36px 0 8px;
+    }
+    .split .media img { width: 100%; }
+    .caption { font-size: 13px; color: var(--faint); margin-top: 8px; }
+
+    footer {
+      padding: 48px 0 64px; text-align: left;
+      width: min(920px, calc(100% - 48px)); margin: 0 auto;
+      color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); margin-top: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .pair, .pair.three, .phones, .split { grid-template-columns: 1fr; }
+      .hero { min-height: 62vh; }
+      .wrap, .wide, .split, footer { width: calc(100% - 32px); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span></button>
+  <div class="backdrop" id="backdrop"></div>
+  <nav class="drawer" id="drawer" aria-label="Sections">
+    <a href="#cover">Cover</a>
+    <a href="#about">Introduction</a>
+    <a href="#academic">Academic experience</a>
+    <a href="#internship">Internship</a>
+    <a href="#ulife">University life</a>
+    <a href="#close">Conclusion</a>
+  </nav>
+
+  <header class="hero tall" id="cover" style="background-image:url('assets/hero-campus.jpg')">
+    <div class="hero-inner">
+      <div class="rule"></div>
+      <h1>What you build<br>speaks for itself.</h1>
+      <div class="meta">Lai Tsz Yeung · 11603780 · GEJ4036 UePortfolio · October 2026</div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="hero" style="background-image:url('assets/hero-abstract.jpg'); min-height:46vh">
+      <div class="hero-inner">
+        <div class="rule"></div>
+        <h2>About Me</h2>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="lede">I’m Thomas Lai, a final-year student in AI and Educational Technology at The Education University of Hong Kong. Front-end development is where I do my best work. I chose technology because it is the future, and because it keeps the most honest score — what you build speaks for itself. Along the way I found I genuinely enjoy teaching others and sharing knowledge. So my ambition became simple: to take the feeling of leading people, and turn it into leading projects.</p>
+      <p>My career goal is to become a <strong>Technical Lead</strong> — leading development projects and directing a team, while staying hands-on, especially on the front end.</p>
+      <p>Before university I completed a higher diploma focused on technology. That gave me a foundation in programming, development tools, and computer systems, with game development as the main example. Those years built a sustained passion for technology. I worked in teams, served as chief programmer, and showed our work at public events.</p>
+      <p>At EdUHK I moved into AI and software development — mobile apps and websites, machine learning, computer vision, robotics, AR, and agentic AI. The technical range matters less than what came with it: problem-solving, adaptability, teamwork, accountability, leadership, and critical thinking. This ePortfolio traces those skills through academic work, an internship creating AR education content, and volunteer life. I connect the learning to the university’s GILOs, especially <strong>Critical Thinking Skills</strong> — looking past what I did toward what I now believe, who I am becoming, and what I am for.</p>
+
+      <table class="gilo">
+        <thead><tr><th colspan="2">Generic Intended Learning Outcomes used in this reflection</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Problem Solving Skills</td></tr>
+          <tr><td>2</td><td>Critical Thinking Skills</td></tr>
+          <tr><td>3</td><td>Oral and Written Communication Skills</td></tr>
+          <tr><td>4</td><td>Social Interaction Skills</td></tr>
+          <tr><td>5</td><td>Ethical Decision Making / Accountability</td></tr>
+          <tr><td>6</td><td>Global Perspectives / Multi-cultural Awareness</td></tr>
+          <tr><td>7</td><td>Creative Thinking & Adaptability</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The narrative below is written in English. Artefacts (screenshots, photos, diagrams) support the reflection and are not part of the word count.</p>
+    </div>
+  </section>
+
+  <section id="academic">
+    <div class="hero" style="background-image:url('assets/hero-bridge.jpg')">
+      <div class="hero-inner">
+        <div class="rule"></div>
+        <h2>Learning through academic work</h2>
+      </div>
+    </div>
+
+    <div class="wide">
+      <p class="kicker">01 · PinPinGo</p>
+      <div class="phones">
+        <figure>
+          <img src="assets/pinpingo-1.jpg" alt="PinPinGo airport learning screen" />
+          <figcaption>Lobby and scene UI</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/pinpingo-2.jpg" alt="PinPinGo station learning screen" />
+          <figcaption>Responsive scene layout</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/pinpingo-flow.jpg" alt="PinPinGo storyboard flow" />
+          <figcaption>Storyboard used to align the team</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="skill">1. Teamwork</h3>
+      <p>In Mobile App Development I joined two year-4 full-time programmers to build <strong>PinPinGo</strong>, a Flutter app for learning Mandarin. I handled the UI, the responsive layout, the storyboard, and the whole lobby page. What I took from it wasn’t the code. We co-created ideas, checked technical correctness through reports and trials, and argued over UI details until they were right. I used to treat teamwork as dividing work and merging at the end. A lobby page only works if the storyboard, the layout, and other people’s logic agree. I am becoming someone who designs the shared picture first, then writes the interface that holds it.</p>
+    </div>
+
+    <div class="wide">
+      <p class="kicker">02 · Student Habits & Academic Performance</p>
+      <div class="pair">
+        <figure>
+          <img src="assets/ml-plot-1.jpg" alt="Random Forest confusion matrix" />
+          <figcaption>Model comparison from the machine-learning report</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/ml-plot-2.jpg" alt="Classification visualisation" />
+          <figcaption>Turning raw numbers into a visual story</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="skill">2. Analytical thinking</h3>
+      <p>In Machine Learning I studied how student habits relate to academic performance. I cleaned the data, applied different algorithms and statistical analysis, and turned raw numbers into visualised stories through plots. The skill was not “running a model.” It was deciding which pattern was actually there, and which plot would make that pattern honest. Analytical thinking, for me, now means refusing a pretty graph that does not earn its claim.</p>
+    </div>
+
+    <div class="wide">
+      <p class="kicker">03 · Robotic Team — RC car</p>
+      <div class="pair">
+        <figure>
+          <img src="assets/rc-cad.jpg" alt="Fusion 360 RC car shell" />
+          <figcaption>Car shell modelled in Fusion 360</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/sauce-cad.jpg" alt="Precision component model" />
+          <figcaption>Matching needles and component transformations</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="skill">3. Attention to detail</h3>
+      <p>As a robotics team member I built RC cars for an inter-campus competition. I learned electronics such as Arduino, and taught students how to build them. The precision was unforgiving. I built the car shell in Fusion 360, matching every needle and component transformation — where a tiny error breaks everything. Teaching the build forced me to slow down: if I could not explain a millimetre, I did not understand it yet. Attention to detail stopped being “neatness” and became a way of respecting the next person who has to assemble the work.</p>
+    </div>
+
+    <div class="wide">
+      <p class="kicker">04 · Sauce General & Environmental Guardians</p>
+      <div class="pair">
+        <figure>
+          <img src="assets/sauce-hand.jpg" alt="Building the water machine" />
+          <figcaption>Sauce General — the water machine that replaced the original arm</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/hero-night.jpg" alt="Night traffic as a metaphor for shifting constraints" />
+          <figcaption>When the plan fails, the route still has to arrive</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="skill">4. Adaptability</h3>
+      <p>Across coursework, constraints kept forcing me to change approach. I started with a robotic arm and ended up building a water machine, <strong>Sauce General</strong>. I built an environmental game, <strong>Environmental Guardians</strong>, on a limited platform using CoSpaces Edu and Wayground. Adaptability became my default — when the plan fails or the platform limits me, I change my approach and still deliver. I no longer treat the first design as identity. Delivery is identity.</p>
+    </div>
+
+    <div class="split">
+      <div class="media">
+        <img src="assets/dcatcher.jpg" alt="Dcatcher lesson-capture interface" />
+        <p class="caption">Dcatcher after the framework reset — results in real time</p>
+      </div>
+      <div>
+        <p class="kicker">05 · Dcatcher</p>
+        <h3 class="skill">5. Critical thinking</h3>
+        <p>In Deep Learning I joined a team of people I did not know to build a lesson-capture app. Two members, working closely together, had already trained the AI and set up the framework. At first it looked finished. Then I looked at what else was on the market, and realised ours was no different — or worse. So I reset the framework myself, turning a slow app that would not run on an outdated PC into a smooth one that shows results in real time.</p>
+        <p>That is where critical thinking stopped being a word for me. Looking fine is not the same as being worth shipping. In Korthagen’s onion model this is the move from behaviour (accepting the inherited build) to belief (a working demo can still be the wrong product) and identity (I reopen a finished-looking file). This is the GILO I connect to most directly: evaluate evidence, name the gap, change the work.</p>
+      </div>
+    </div>
+
+    <div class="wide">
+      <p class="kicker">06 · Active learning & self-motivation</p>
+      <div class="pair three">
+        <figure>
+          <img src="assets/perplexity.jpg" alt="Perplexity" />
+          <figcaption>Learning new tools from the first month</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/base44.jpg" alt="Base44 method" />
+          <figcaption>Base44 — the method I built and kept using</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/deepdict-avatar.jpg" alt="DeepDict character" />
+          <figcaption>DeepDict / Engage — English learning, self-directed</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="skill">6. Active learning and self-motivation</h3>
+      <p>On my own time I started using Perplexity AI in the very first month ChatGPT was released, and now I build with agentic AI — deployed on the cloud, connected to WhatsApp. I learn new technology proactively, without being asked, and I pay attention to where the field is heading. <strong>DeepDict</strong> and <strong>Engage</strong> came out of the same instinct. They are English-learning apps I built on my own drive — tracking personal activities, showing different aspects of a word, letting teachers reflect on their students. I built them in Flutter and Kotlin, with my own Base44 method and data crawling, carried by motivation that lasted long after the novelty wore off. Self-motivation, for a future Technical Lead, is not waiting for a brief. It is staying self-owned when nobody is grading the next commit.</p>
+    </div>
+  </section>
+
+  <section id="internship">
+    <div class="hero" style="background-image:url('assets/story-desk.jpg')">
+      <div class="hero-inner">
+        <div class="rule"></div>
+        <h2>Learning as a frontend intern at ConnectAR</h2>
+      </div>
+    </div>
+
+    <div class="wide">
+      <p class="kicker">StoryTellAR</p>
+      <div class="phones">
+        <figure>
+          <img src="assets/story-chat.jpg" alt="StoryTellAR conversation UI" />
+          <figcaption>Front-end logic in a closed system</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/story-menu.jpg" alt="StoryTellAR settings" />
+          <figcaption>Choosing the right option for each requirement</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/story-calendar.jpg" alt="Content calendar" />
+          <figcaption>A live education product, not a classroom exercise</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="skill">1. Problem-solving under real constraints</h3>
+      <p>The internship is where all of this was tested. I worked on the <strong>StoryTellAR</strong> platform — a widely used app with a closed system for creating AR education content. There was no AI coding support, so I reasoned through the frontend logic myself, choosing the right feature, option, update, or algorithm for each requirement — from difficult feature requests to device-stability issues. Problem-solving here was not “find a clever trick.” It was accepting the walls of a closed system and still finding a path the teacher could use.</p>
+    </div>
+
+    <div class="wide">
+      <div class="pair">
+        <figure>
+          <img src="assets/plan-hands.jpg" alt="Storyboard and plan" />
+          <figcaption>Storyboards and diagrams that a supervisor could follow</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/story-list.jpg" alt="Organised object list" />
+          <figcaption>Hashtag tracking — care about each step</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="skill">2. Communication, prioritisation, organisation</h3>
+      <p>I also had to make the plan legible. Storyboards and diagrams turned a massive roadmap into something a supervisor could follow. Every project demanded trade-offs. I balanced version, time, and requirements, tested updates through TestFlight, and worked with teammates to apply MoSCoW — deciding what was Must, Should, Could, and Won’t, where Won’t means not this time, not never. And I learned to keep a large project trackable. A hashtag system on every object, on one principle: care about each step, and nothing gets lost. Communication is not speaking more. It is making a large thing followable. Organisation is the same care, applied to objects instead of people.</p>
+    </div>
+
+    <div class="wide">
+      <p class="kicker">Peak week · Multiplayer AR board game</p>
+      <div class="pair three">
+        <figure>
+          <img src="assets/peak-stem.jpg" alt="STEM camp project row" />
+          <figcaption>Several similar client projects, due at once</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/peak-ns.jpg" alt="National Security Treasure Hunt" />
+          <figcaption>Clear milestones under pressure</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/ar-map.jpg" alt="AR board game map" />
+          <figcaption>The multiplayer AR board game</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="skill">3. Working under pressure, independence, accountability</h3>
+      <p>Then came the peak week — several structurally similar projects, all due at once. I kept my milestones clear and worked independently through it. Pressure did not ask me to become louder. It asked me to keep the next milestone visible.</p>
+      <p>The work I am proudest of was a multiplayer AR board game. I turned student work into business-promotable content, which brought in a new order from the client, then into customer-promotable content, all the way through to supporting the teacher’s delivery. Along the way I handled the networking and fixed the Euler rotation problem. Through all of it I held full accountability — owning the project from receiving the mission through to delivery. Accountability, as a belief, is this: if the teacher cannot run it on the day, the work is not finished, however elegant the rotation fix looks in the editor. That is the identity I want as a Technical Lead — a builder who leads, and a lead who still builds.</p>
+    </div>
+  </section>
+
+  <section id="ulife">
+    <div class="hero" style="background-image:url('assets/culture-art.jpg')">
+      <div class="hero-inner">
+        <div class="rule"></div>
+        <h2>Learning beyond technology</h2>
+      </div>
+    </div>
+
+    <div class="wide">
+      <div class="pair">
+        <figure>
+          <img src="assets/culture-art.jpg" alt="Chinese culture activity visual" />
+          <figcaption>Chinese-culture activity — planned and delivered with teammates</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/tour-banner.jpg" alt="Dumbbell Island / Cheung Chau tour" />
+          <figcaption>Guiding exchange students — culture, history, and personal experience</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <h3 class="skill">1. Leadership</h3>
+      <p>As a volunteer I planned and delivered a Chinese-culture activity for primary students, using AI to convert comic material into teaching visuals with consistent avatars. I saw it from start to finish, worked with other stakeholders, and brought teammates back to work when they lost momentum. Leading a large project and leading people share the same essence — which is exactly what a Technical Lead does. Leadership here was not a title. It was noticing when energy dropped, and making it possible to continue.</p>
+      <h3 class="skill">2. Multi-cultural awareness</h3>
+      <p>As a tour guide for exchange students I learned to respect and balance culture, history, and personal experience — rather than assuming everyone works the same way. Global perspective, for me, is not collecting places. It is stopping the habit of designing as if my default is everyone else’s default.</p>
+    </div>
+  </section>
+
+  <section id="close">
+    <div class="hero" style="background-image:url('assets/hero-night.jpg'); min-height:48vh">
+      <div class="hero-inner">
+        <div class="rule"></div>
+        <h2>Conclusion</h2>
+      </div>
+    </div>
+    <div class="wrap">
+      <p>Looking back with Gibbs’ cycle — describing, evaluating, then planning — the pattern is consistent. Academic work taught me to collaborate, analyse, adapt, and keep learning. The internship put those skills under constraints I could not rewrite. Volunteer life showed that leading people and leading a delivery are the same muscle. Across all three, critical thinking is the hinge: compare the work with the world outside it, name what is missing, change the approach.</p>
+      <p>My goal remains to become a Technical Lead in front-end development — leading projects and a team, while staying hands-on. Short term: deepen front-end craft in closed systems, practise MoSCoW on real scope, and take small lead roles where I can teach others without leaving the code. Longer term: direct several projects at once, hand external communication to colleagues, and keep the standard from peak week — milestones visible, objects trackable, accountability held until the user can actually run it.</p>
+      <p class="lede">That’s who I am. A builder who leads, and a lead who still builds.</p>
+    </div>
+  </section>
+
+  <footer>
+    Lai Tsz Yeung · AI & Educational Technology · EdUHK · GEJ4036 UePortfolio
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    const close = () => { drawer.classList.remove('open'); backdrop.classList.remove('show'); };
+    btn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      backdrop.classList.toggle('show', open);
+    });
+    backdrop.addEventListener('click', close);
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  </script>
+</body>
+</html>
